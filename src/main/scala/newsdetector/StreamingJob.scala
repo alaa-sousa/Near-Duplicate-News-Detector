@@ -11,6 +11,11 @@ object StreamingJob {
     val inputDir = Config.get(args, "input", "data/stream-input")
     val checkpoint = Config.get(args, "checkpoint", "checkpoints")
     val runFor = Config.getInt(args, "seconds", 0)
+    val outputDir = Config.get(args, "output", "output")
+    val shingleSize = Config.getInt(args, "shingle", 2)
+    val threshold = Config.getDouble(args, "threshold", 0.5)
+    val hashTables = Config.getInt(args, "tables", 5)
+    val historyHours = Config.getInt(args, "history", 24)
 
     val spark = SparkSession.builder()
       .appName("NearDuplicateNews")
@@ -40,11 +45,20 @@ object StreamingJob {
       .option("checkpointLocation", checkpoint + "/window-counts")
       .start()
 
+    val model = TextFeatures.buildLshModel(spark, hashTables)
+    val finder = new DuplicateFinder(spark, model, outputDir, shingleSize, threshold, historyHours)
+
+    val dedupQuery = articles.writeStream
+      .foreachBatch((batch: DataFrame, batchId: Long) => finder.processBatch(batch, batchId))
+      .option("checkpointLocation", checkpoint + "/duplicates")
+      .start()
+
     if (runFor > 0) {
-      query.awaitTermination(runFor * 1000L)
+      dedupQuery.awaitTermination(runFor * 1000L)
       query.stop()
+      dedupQuery.stop()
     } else {
-      query.awaitTermination()
+      spark.streams.awaitAnyTermination()
     }
     spark.stop()
   }
