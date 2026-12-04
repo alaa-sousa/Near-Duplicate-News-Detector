@@ -1,4 +1,4 @@
-package newsdetector
+package newsdetector.common
 
 object Config {
   def get(args: Array[String], key: String, default: String): String = {

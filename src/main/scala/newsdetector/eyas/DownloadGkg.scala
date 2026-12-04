@@ -1,5 +1,6 @@
-package newsdetector
+package newsdetector.eyas
 
+import newsdetector.common._
 import java.io.{File, FileOutputStream}
 import java.net.URI
 import java.time.LocalDateTime

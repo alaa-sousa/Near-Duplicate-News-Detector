@@ -1,5 +1,6 @@
-package newsdetector
+package newsdetector.eyas
 
+import newsdetector.common._
 import org.apache.spark.ml.feature.{HashingTF, MinHashLSH, MinHashLSHModel, NGram, RegexTokenizer, StopWordsRemover}
 import org.apache.spark.ml.linalg.Vectors
 import org.apache.spark.sql.{DataFrame, SparkSession}

@@ -1,4 +1,4 @@
-package newsdetector
+package newsdetector.common
 
 import org.apache.spark.sql.types._
 

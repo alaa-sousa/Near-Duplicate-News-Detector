@@ -1,5 +1,6 @@
-package newsdetector
+package newsdetector.eyas
 
+import newsdetector.common._
 import org.apache.hadoop.fs.Path
 import org.apache.spark.ml.feature.MinHashLSHModel
 import org.apache.spark.sql.expressions.Window

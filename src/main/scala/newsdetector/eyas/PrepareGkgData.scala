@@ -1,5 +1,6 @@
-package newsdetector
+package newsdetector.eyas
 
+import newsdetector.common._
 import org.apache.commons.text.StringEscapeUtils
 import org.apache.spark.sql.SparkSession
 import org.apache.spark.sql.functions._

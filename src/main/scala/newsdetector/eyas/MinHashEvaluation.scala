@@ -1,5 +1,6 @@
-package newsdetector
+package newsdetector.eyas
 
+import newsdetector.common._
 import org.apache.spark.ml.linalg.Vector
 import org.apache.spark.sql.{DataFrame, SparkSession}
 import org.apache.spark.sql.functions._
