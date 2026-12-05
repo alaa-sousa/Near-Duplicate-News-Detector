@@ -46,6 +46,13 @@ object StreamingJob {
       .option("checkpointLocation", checkpoint + "/window-counts")
       .start()
 
+    val saveWindows = perWindow.writeStream
+      .outputMode("append")
+      .format("parquet")
+      .option("path", outputDir + "/window_counts")
+      .option("checkpointLocation", checkpoint + "/window-files")
+      .start()
+
     val model = TextFeatures.buildLshModel(spark, hashTables)
     val finder = new DuplicateFinder(spark, model, outputDir, shingleSize, threshold, historyHours)
 
@@ -57,6 +64,7 @@ object StreamingJob {
     if (runFor > 0) {
       dedupQuery.awaitTermination(runFor * 1000L)
       query.stop()
+      saveWindows.stop()
       dedupQuery.stop()
     } else {
       spark.streams.awaitAnyTermination()
