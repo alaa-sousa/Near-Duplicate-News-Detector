@@ -12,7 +12,7 @@ object DownloadGkg {
     val day = Config.get(args, "day", "2026-11-29")
     val hours = Config.getInt(args, "hours", 24)
     val outDir = Config.get(args, "output", "data/raw")
-    val baseUrl = Config.get(args, "url", "http://data.gdeltproject.org/gdeltv2/")
+    val baseUrl = Config.get(args, "url", "https://data.gdeltproject.org/gdeltv2/")
 
     new File(outDir).mkdirs()
 
@@ -47,6 +47,7 @@ object DownloadGkg {
     val zip = new ZipInputStream(connection.getInputStream)
     try {
       var entry = zip.getNextEntry
+      if (entry == null) throw new Exception("not a zip file, check the url")
       while (entry != null) {
         val out = new FileOutputStream(new File(outDir, entry.getName))
         try zip.transferTo(out)
