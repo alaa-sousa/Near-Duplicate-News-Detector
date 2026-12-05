@@ -31,6 +31,8 @@ object PrepareGkgData {
         unescape(regexp_extract(col("_c26"), "<PAGE_TITLE>(.*?)</PAGE_TITLE>", 1)).as("title"),
         date_format(to_timestamp(col("_c1"), "yyyyMMddHHmmss"), "yyyy-MM-dd HH:mm:ss").as("published"))
       .withColumn("title", trim(col("title")))
+      .withColumn("title", regexp_replace(col("title"), "\\s+[|\u2013\u2014]\\s+[^|\u2013\u2014]{1,60}$", ""))
+      .withColumn("title", regexp_replace(col("title"), "\\s+-\\s+[^-]{1,40}$", ""))
       .filter(col("url").startsWith("http"))
       .filter(length(col("title")) >= 20)
       .dropDuplicates("url")
