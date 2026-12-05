@@ -12,6 +12,7 @@ object MinHashEvaluation {
     val sampleSize = Config.getInt(args, "sample", 3000)
     val shingleSize = Config.getInt(args, "shingle", 2)
     val threshold = Config.getDouble(args, "threshold", 0.5)
+    val uniqueTitles = Config.get(args, "unique", "false") == "true"
     val tableList = Config.get(args, "tables", "1,2,3,5,10,20").split(",").map(_.trim.toInt)
 
     val spark = SparkSession.builder()
@@ -21,8 +22,9 @@ object MinHashEvaluation {
     spark.sparkContext.setLogLevel("WARN")
     import spark.implicits._
 
-    val articles = spark.read.json(input)
-      .select("id", "source", "title")
+    var all = spark.read.json(input).select("id", "source", "title")
+    if (uniqueTitles) all = all.dropDuplicates("title")
+    val articles = all
       .orderBy(rand(7))
       .limit(sampleSize)
 
