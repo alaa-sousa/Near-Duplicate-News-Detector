@@ -10,7 +10,7 @@ object MinHashEvaluation {
     val input = Config.get(args, "input", "data/articles")
     val output = Config.get(args, "output", "output/evaluation")
     val sampleSize = Config.getInt(args, "sample", 3000)
-    val shingleSize = Config.getInt(args, "shingle", 2)
+    val shingleSize = Config.getInt(args, "shingle", 1)
     val threshold = Config.getDouble(args, "threshold", 0.5)
     val uniqueTitles = Config.get(args, "unique", "false") == "true"
     val tableList = Config.get(args, "tables", "1,2,3,5,10,20").split(",").map(_.trim.toInt)

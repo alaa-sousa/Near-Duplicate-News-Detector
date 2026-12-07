@@ -13,7 +13,7 @@ object StreamingJob {
     val checkpoint = Config.get(args, "checkpoint", "checkpoints")
     val runFor = Config.getInt(args, "seconds", 0)
     val outputDir = Config.get(args, "output", "output")
-    val shingleSize = Config.getInt(args, "shingle", 2)
+    val shingleSize = Config.getInt(args, "shingle", 1)
     val threshold = Config.getDouble(args, "threshold", 0.5)
     val hashTables = Config.getInt(args, "tables", 5)
     val historyHours = Config.getInt(args, "history", 24)
