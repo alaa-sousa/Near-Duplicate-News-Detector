@@ -9,6 +9,8 @@ object ArticleSchema {
     StructField("source", StringType),
     StructField("title", StringType),
     StructField("published", StringType),
-    StructField("event_time", StringType)
+    StructField("event_time", StringType),
+    StructField("eventID", StringType),
+    StructField("timestamp", StringType)
   ))
 }

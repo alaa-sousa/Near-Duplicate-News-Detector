@@ -83,9 +83,14 @@ object StreamingJob {
         from_json(col("value").cast("string"), ArticleSchema.schema).as("a"),
         col("timestamp").as("kafka_time"))
       .select(col("a.*"), col("kafka_time"))
-      .withColumn("event_time", coalesce(to_timestamp(col("event_time")), col("kafka_time")))
-      .drop("kafka_time")
-      .filter(col("title").isNotNull)
+      .withColumn("id", coalesce(col("id"), col("url")))
+      .withColumn("source", coalesce(col("source"), regexp_extract(col("url"), "https?://(www\\.)?([^/]+)", 2)))
+      .withColumn("event_time", coalesce(
+        to_timestamp(col("event_time")),
+        timestamp_millis(col("timestamp").cast("long")),
+        col("kafka_time")))
+      .drop("kafka_time", "eventID", "timestamp")
+      .filter(col("title").isNotNull && col("title") =!= "Title Not Found")
   }
 
   def readFiles(spark: SparkSession, dir: String): DataFrame = {
@@ -94,6 +99,7 @@ object StreamingJob {
       .option("maxFilesPerTrigger", 1)
       .json(dir)
       .withColumn("event_time", to_timestamp(col("event_time")))
+      .drop("eventID", "timestamp")
       .filter(col("title").isNotNull)
   }
 }
