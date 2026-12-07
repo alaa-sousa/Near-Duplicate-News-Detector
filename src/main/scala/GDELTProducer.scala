@@ -1,10 +1,11 @@
-import java.util.Properties
-import java.io.File
-import org.apache.kafka.clients.producer.{KafkaProducer, ProducerRecord, ProducerConfig}
+import org.apache.kafka.clients.producer.{KafkaProducer, ProducerConfig, ProducerRecord}
 import org.apache.kafka.common.serialization.StringSerializer
-import scala.io.Source
-import play.api.libs.json.Json
 import org.jsoup.Jsoup
+import play.api.libs.json.Json
+
+import java.io.File
+import java.util.Properties
+import scala.io.Source
 
 object GDELTProducer {
   def main(args: Array[String]): Unit = {
@@ -23,7 +24,7 @@ object GDELTProducer {
       sys.exit(1)
     }
 
-    val csvFiles = dataFolder.listFiles().filter(_.getName.endsWith(".csv"))
+    val csvFiles = dataFolder.listFiles().filter(_.getName.endsWith(".CSV"))
 
     if (csvFiles.isEmpty) {
       println("No CSV files found in the 'data' folder.")
