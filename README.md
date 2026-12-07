@@ -26,12 +26,22 @@ Start Kafka:
 docker compose up -d
 ```
 
+See the messages arriving in Kafka:
+```
+docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh --topic news-stream --bootstrap-server localhost:9092
+```
+
+Send news with the producer (reads the GDELT files in `data/`):
+```
+sbt "runMain GDELTProducer"
+```
+
 Start the streaming job (terminal 1):
 ```
 sbt "runMain newsdetector.eyas.StreamingJob source=kafka"
 ```
 
-Send articles to Kafka (terminal 2, 20 articles per second):
+Or send the prepared GKG articles for testing (terminal 2, 20 articles per second):
 ```
 sbt "runMain newsdetector.eyas.TestProducer input=data/articles rate=20"
 ```
