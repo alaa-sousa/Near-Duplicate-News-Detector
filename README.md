@@ -46,7 +46,12 @@ Or send the prepared GKG articles for testing (terminal 2, 20 articles per secon
 sbt "runMain newsdetector.eyas.TestProducer input=data/articles rate=20"
 ```
 
-Results are written to `output/history` (articles with `story_id`) and `output/duplicates` (matched pairs).
+Results are written to `output/history` (articles with `story_id`), `output/duplicates` (matched pairs) and `output/window_counts`.
+
+CSV for the MongoDB step (columns `id,url,source,title,event_time,story_id`):
+```
+sbt "runMain newsdetector.eyas.ExportForMongo"
+```
 
 MinHash LSH vs exact Jaccard:
 ```
