@@ -5,7 +5,8 @@ Sample: 5000 unique titles, so exact matches don't hide the real near-duplicates
 
 Files:
 - `minhash_vs_exact_all.csv` - all articles (most pairs are identical titles)
-- `minhash_vs_exact_unique_titles.csv` - unique titles, 1..20 hash tables
+- `minhash_vs_exact_unique_titles.csv` - unique titles, 1-word shingles, 1..20 hash tables
+- `charts/` - time, recall, estimate error and memory vs number of hash tables
 - `parameter_experiments.csv` - shingle size 1/2/3 words x distance threshold 0.3/0.5/0.7
 
 ## What we saw
@@ -37,6 +38,13 @@ many real duplicates: one changed word breaks two or three shingles.
 - shingle size = 1 word
 - distance threshold = 0.5 (similarity above 0.5)
 - hash tables = 5 (recall 1.000 for this setting, 40 bytes per article)
+
+## Memory
+
+A signature is 8 bytes per hash table (40 bytes with 5 tables). A title's shingle set is
+about 50 bytes, so for short titles the memory saving is small. The real gain of MinHash LSH
+here is time: it avoids comparing all n*(n-1)/2 pairs (about 1 s instead of 29 s for
+5000 titles, and the gap grows with n^2).
 
 ## Limits
 
