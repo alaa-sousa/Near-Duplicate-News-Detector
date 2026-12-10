@@ -5,18 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ca0f5926-b5f1-4699-b85b-421f3986d2c6" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/sbt.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sbt.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/scala_settings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Arab Work/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Arab Work/dashboard/index.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Arab Work/dashboard/live.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Arab Work/output/all_stories.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Arab Work/output/summary.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Arab Work/output/top_stories.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Arab Work/sample_news.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/scala/DashboardServer.scala" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/scala/DashboardServer.scala" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/scala/NewsAnalytics.scala" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/scala/NewsAnalytics.scala" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.metals/metals.log" beforeDir="false" afterPath="$PROJECT_DIR$/.metals/metals.log" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -33,23 +23,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0026241565812268" />
-      <entry key="MS500" value="1.4202536246651931" />
-      <entry key="S2" value="2.651256723826565" />
-      <entry key="S5" value="3.352850621880511" />
-      <entry key="S10" value="4.095371897130869" />
-      <entry key="S30" value="8.85479843170464" />
-      <entry key="S60" value="15.470965504057972" />
-      <entry key="M2" value="26.761390348031547" />
-      <entry key="M5" value="45.35495068255609" />
-      <entry key="M10" value="56.49230976601443" />
-      <entry key="M15" value="61.09381737376849" />
-      <entry key="M30" value="66.23901854946462" />
-      <entry key="H1" value="69.03765284517961" />
-      <entry key="H2" value="70.49771618974007" />
-      <entry key="H4" value="71.24349742882798" />
-      <entry key="D1" value="71.87316453550557" />
-      <entry key="W1" value="71.98186214468315" />
+      <entry key="MS100" value="1.0000918729704305" />
+      <entry key="MS500" value="1.1575935298302227" />
+      <entry key="S2" value="2.024594172564557" />
+      <entry key="S5" value="3.1415181851215963" />
+      <entry key="S10" value="3.890655776857434" />
+      <entry key="S30" value="5.3581928178223235" />
+      <entry key="S60" value="9.185691474078624" />
+      <entry key="M2" value="19.480532576509155" />
+      <entry key="M5" value="54.66710452818504" />
+      <entry key="M10" value="96.94663466242598" />
+      <entry key="M15" value="121.44661357415401" />
+      <entry key="M30" value="154.8680219958547" />
+      <entry key="H1" value="176.04822435960972" />
+      <entry key="H2" value="188.0090598761477" />
+      <entry key="H4" value="194.3698479939774" />
+      <entry key="D1" value="199.8757429678011" />
+      <entry key="W1" value="200.8389138504826" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -71,52 +61,52 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9551035248433271" />
-      <entry key="MS500" value="1.4055444511472592" />
-      <entry key="S2" value="2.6440050638056163" />
-      <entry key="S5" value="3.349146824184126" />
-      <entry key="S10" value="4.093065567702733" />
-      <entry key="S30" value="8.85297790791713" />
-      <entry key="S60" value="15.468980056348771" />
-      <entry key="M2" value="26.758703528713074" />
-      <entry key="M5" value="45.35224201956884" />
-      <entry key="M10" value="56.49037889240603" />
-      <entry key="M15" value="61.09236245141763" />
-      <entry key="M30" value="66.23819474832419" />
-      <entry key="H1" value="69.03721421651242" />
-      <entry key="H2" value="70.49748983408439" />
-      <entry key="H4" value="71.24338244382194" />
-      <entry key="D1" value="71.87314511627139" />
-      <entry key="W1" value="71.9818593642066" />
+      <entry key="MS100" value="0.946144563851799" />
+      <entry key="MS500" value="1.1448239532575886" />
+      <entry key="S2" value="2.018877354356758" />
+      <entry key="S5" value="3.1379034918047854" />
+      <entry key="S10" value="3.8884030517279644" />
+      <entry key="S30" value="5.3571452160343345" />
+      <entry key="S60" value="9.184771537777333" />
+      <entry key="M2" value="19.47949140358926" />
+      <entry key="M5" value="54.66542874106666" />
+      <entry key="M10" value="96.94474794994358" />
+      <entry key="M15" value="121.44489614582831" />
+      <entry key="M30" value="154.86682782721135" />
+      <entry key="H1" value="176.04751575268585" />
+      <entry key="H2" value="188.0086733221792" />
+      <entry key="H4" value="194.3696460388555" />
+      <entry key="D1" value="199.87570804750266" />
+      <entry key="W1" value="200.8389088302311" />
     </decayedShown>
   </component>
   <component name="ProjectCodeStyleSettingsMigration">
     <option name="version" value="2" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 8
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 8
+}</component>
   <component name="ProjectId" id="3NHtW4TEaFtAvvhUnHBo1aTrJJL" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/arabs/Desktop/Near-Duplicate-News-Detector",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/arabs/Desktop/Near-Duplicate-News-Detector&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
