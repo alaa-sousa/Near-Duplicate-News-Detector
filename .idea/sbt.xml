@@ -7,11 +7,11 @@
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="modules">
           <set>
-            <option value="$PROJECT_DIR$" />
-            <option value="$PROJECT_DIR$/project" />
+            <option value="C:\Users\arabs\Desktop\Near-Duplicate-News-Detector" />
+            <option value="C:\Users\arabs\Desktop\Near-Duplicate-News-Detector\project" />
           </set>
         </option>
-        <option name="sbtVersion" value="2.1.1" />
+        <option name="sbtVersion" value="1.11.7" />
       </SbtProjectSettings>
     </option>
   </component>

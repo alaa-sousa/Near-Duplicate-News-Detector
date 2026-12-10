@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="ca0f5926-b5f1-4699-b85b-421f3986d2c6" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/sbt.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sbt.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/scala_settings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arab Work/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arab Work/dashboard/index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arab Work/dashboard/live.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arab Work/output/all_stories.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arab Work/output/summary.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arab Work/output/top_stories.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Arab Work/sample_news.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/scala/DashboardServer.scala" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/scala/DashboardServer.scala" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/scala/NewsAnalytics.scala" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/scala/NewsAnalytics.scala" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0026241565812268" />
+      <entry key="MS500" value="1.4202536246651931" />
+      <entry key="S2" value="2.651256723826565" />
+      <entry key="S5" value="3.352850621880511" />
+      <entry key="S10" value="4.095371897130869" />
+      <entry key="S30" value="8.85479843170464" />
+      <entry key="S60" value="15.470965504057972" />
+      <entry key="M2" value="26.761390348031547" />
+      <entry key="M5" value="45.35495068255609" />
+      <entry key="M10" value="56.49230976601443" />
+      <entry key="M15" value="61.09381737376849" />
+      <entry key="M30" value="66.23901854946462" />
+      <entry key="H1" value="69.03765284517961" />
+      <entry key="H2" value="70.49771618974007" />
+      <entry key="H4" value="71.24349742882798" />
+      <entry key="D1" value="71.87316453550557" />
+      <entry key="W1" value="71.98186214468315" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9551035248433271" />
+      <entry key="MS500" value="1.4055444511472592" />
+      <entry key="S2" value="2.6440050638056163" />
+      <entry key="S5" value="3.349146824184126" />
+      <entry key="S10" value="4.093065567702733" />
+      <entry key="S30" value="8.85297790791713" />
+      <entry key="S60" value="15.468980056348771" />
+      <entry key="M2" value="26.758703528713074" />
+      <entry key="M5" value="45.35224201956884" />
+      <entry key="M10" value="56.49037889240603" />
+      <entry key="M15" value="61.09236245141763" />
+      <entry key="M30" value="66.23819474832419" />
+      <entry key="H1" value="69.03721421651242" />
+      <entry key="H2" value="70.49748983408439" />
+      <entry key="H4" value="71.24338244382194" />
+      <entry key="D1" value="71.87314511627139" />
+      <entry key="W1" value="71.9818593642066" />
+    </decayedShown>
+  </component>
+  <component name="ProjectCodeStyleSettingsMigration">
+    <option name="version" value="2" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 8
+}]]></component>
+  <component name="ProjectId" id="3NHtW4TEaFtAvvhUnHBo1aTrJJL" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/arabs/Desktop/Near-Duplicate-News-Detector",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="ca0f5926-b5f1-4699-b85b-421f3986d2c6" name="Changes" comment="" />
+      <created>1796915865184</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796915865184</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
