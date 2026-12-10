@@ -45,3 +45,11 @@ build/
 
 ### Scala ###
 .bsp/
+### Project data / Spark output ###
+checkpoints/
+output/
+data/raw/
+data/stream-input/
+spark-warehouse/
+metastore_db/
+derby.log
