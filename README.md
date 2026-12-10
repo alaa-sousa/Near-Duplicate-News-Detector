@@ -66,7 +66,7 @@ sbt "runMain newsdetector.eyas.MinHashEvaluation input=data/articles sample=3000
 4. Stop the stream (Ctrl+C), then export the stories:
    `sbt "runMain newsdetector.eyas.ExportForMongo"`
 5. Group the stories and write them to MongoDB:
-   `sbt 'runMain NewsAnalytics --input "output/stories_csv" --output "Arab Work/output" --write-mongo'`
+   `sbt 'runMain NewsAnalytics --input "output/stories_csv" --output "src/main/output" --write-mongo'`
 6. Start the dashboard: `sbt "runMain DashboardServer"` and open http://127.0.0.1:8080/
 
 Stop Kafka and MongoDB:

@@ -21,13 +21,13 @@ $env:MONGODB_URI = 'mongodb://localhost:27017'
 Write the sample data to MongoDB:
 
 ```powershell
-sbt 'runMain NewsAnalytics --input "Arab Work/sample_news.csv" --output "Arab Work/output" --write-mongo'
+sbt 'runMain NewsAnalytics --input "src/main/sample_news.csv" --output "src/main/output" --write-mongo'
 ```
 
 For the real dataset, pass its path after `--input`:
 
 ```powershell
-sbt 'runMain NewsAnalytics --input "data/your-file.csv" --output "Arab Work/output" --write-mongo'
+sbt 'runMain NewsAnalytics --input "data/your-file.csv" --output "src/main/output" --write-mongo'
 ```
 
 Start the API and dashboard server in a second PowerShell window:

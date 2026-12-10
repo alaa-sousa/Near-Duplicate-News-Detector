@@ -17,7 +17,7 @@ import scala.jdk.CollectionConverters._
 object DashboardServer {
   private val databaseName = "news_detector"
   private val collectionName = "story_clusters"
-  private val dashboardDir = Paths.get("Arab Work", "dashboard")
+  private val dashboardDir = Paths.get("src", "main", "dashboard")
   private val jsonMapper = new ObjectMapper()
 
   def main(args: Array[String]): Unit = {
