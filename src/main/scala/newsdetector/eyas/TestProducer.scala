@@ -16,6 +16,7 @@ object TestProducer {
     val topic = Config.get(args, "topic", "news-stream")
     val perSecond = Config.getInt(args, "rate", 20)
     val limit = Config.getInt(args, "limit", 0)
+    val skip = Config.getInt(args, "skip", 0)
 
     val spark = SparkSession.builder()
       .appName("TestProducer")
@@ -23,9 +24,8 @@ object TestProducer {
       .getOrCreate()
     spark.sparkContext.setLogLevel("WARN")
 
-    var df = spark.read.json(input).select("id", "url", "source", "title", "published")
-    if (limit > 0) df = df.limit(limit)
-    val rows = df.collect()
+    val all = spark.read.json(input).select("id", "url", "source", "title", "published").collect()
+    val rows = if (limit > 0) all.slice(skip, skip + limit) else all.drop(skip)
     spark.stop()
 
     val props = new Properties()

@@ -17,6 +17,7 @@ object StreamingJob {
     val threshold = Config.getDouble(args, "threshold", 0.5)
     val hashTables = Config.getInt(args, "tables", 5)
     val historyHours = Config.getInt(args, "history", 24)
+    val mongoUri = Config.get(args, "mongo", "")
 
     val spark = SparkSession.builder()
       .appName("NearDuplicateNews")
@@ -54,7 +55,7 @@ object StreamingJob {
       .start()
 
     val model = TextFeatures.buildLshModel(spark, hashTables)
-    val finder = new DuplicateFinder(spark, model, outputDir, shingleSize, threshold, historyHours)
+    val finder = new DuplicateFinder(spark, model, outputDir, shingleSize, threshold, historyHours, mongoUri)
 
     val dedupQuery = articles.writeStream
       .foreachBatch((batch: DataFrame, batchId: Long) => finder.processBatch(batch, batchId))

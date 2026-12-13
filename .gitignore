@@ -53,3 +53,7 @@ data/stream-input/
 spark-warehouse/
 metastore_db/
 derby.log
+
+### IDE ###
+.metals/
+.bloop/
