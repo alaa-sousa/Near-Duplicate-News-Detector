@@ -58,16 +58,22 @@ MinHash LSH vs exact Jaccard:
 sbt "runMain newsdetector.eyas.MinHashEvaluation input=data/articles sample=3000"
 ```
 
-## Full pipeline (all parts together)
+## Full pipeline (all parts together, live)
 
 1. `docker compose up -d` (Kafka + MongoDB)
-2. `sbt "runMain newsdetector.eyas.StreamingJob source=kafka"`
-3. In a second window: `sbt "runMain GDELTProducer"` or the test producer above
-4. Stop the stream (Ctrl+C), then export the stories:
-   `sbt "runMain newsdetector.eyas.ExportForMongo"`
-5. Group the stories and write them to MongoDB:
-   `sbt 'runMain NewsAnalytics --input "output/stories_csv" --output "src/main/output" --write-mongo'`
-6. Start the dashboard: `sbt "runMain DashboardServer"` and open http://127.0.0.1:8080/
+2. Start the dashboard: `sbt "runMain DashboardServer"` and open http://127.0.0.1:8080/
+3. Start the stream and let it write the stories to MongoDB after every batch:
+   `sbt "runMain newsdetector.eyas.StreamingJob source=kafka mongo=mongodb://localhost:27017"`
+4. In another window send news: `sbt "runMain GDELTProducer"` or the test producer above.
+   The dashboard reads MongoDB every 5 seconds, so new stories show up while the stream runs.
+
+Batch way (the same stories, after the stream is stopped):
+```
+sbt "runMain newsdetector.eyas.ExportForMongo"
+sbt 'runMain NewsAnalytics --input "output/stories_csv" --output "src/main/output" --write-mongo'
+```
+
+Before a new run delete the `checkpoints` and `output` folders, otherwise the stream continues from where it stopped.
 
 Stop Kafka and MongoDB:
 ```

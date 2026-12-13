@@ -8,7 +8,7 @@ import org.apache.spark.sql.functions._
 import org.apache.spark.sql.{DataFrame, SparkSession}
 
 class DuplicateFinder(spark: SparkSession, model: MinHashLSHModel, outputDir: String,
-                      shingleSize: Int, threshold: Double, historyHours: Int) {
+                      shingleSize: Int, threshold: Double, historyHours: Int, mongoUri: String) {
 
   val historyPath = outputDir + "/history"
   val pairsPath = outputDir + "/duplicates"
@@ -81,7 +81,33 @@ class DuplicateFinder(spark: SparkSession, model: MinHashLSHModel, outputDir: St
       .select("story_id", "source", "title")
       .show(10, truncate = 70)
 
+    if (mongoUri.nonEmpty) saveStoriesToMongo()
+
     current.unpersist(); result.unpersist(); pairs.unpersist()
+  }
+
+  def saveStoriesToMongo(): Unit = {
+    val articles = spark.read.parquet(historyPath)
+      .select("id", "url", "source", "title", "event_time", "story_id")
+      .dropDuplicates("id")
+
+    val stories = articles.groupBy("story_id").agg(
+        count(lit(1)).as("article_count"),
+        countDistinct("source").as("source_count"),
+        sort_array(collect_set("source")).as("sources"),
+        sort_array(collect_set("url")).as("urls"),
+        min("event_time").as("first_event_time"),
+        max("event_time").as("latest_event_time"),
+        first("title", ignoreNulls = true).as("example_title"))
+      .withColumn("is_duplicate_story", col("article_count") > 1)
+
+    stories.write
+      .format("mongodb")
+      .mode("overwrite")
+      .option("connection.uri", mongoUri)
+      .option("database", "news_detector")
+      .option("collection", "story_clusters")
+      .save()
   }
 
   def loadHistory(current: DataFrame): DataFrame = {
