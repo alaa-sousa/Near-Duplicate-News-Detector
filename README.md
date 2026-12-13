@@ -60,7 +60,8 @@ sbt "runMain newsdetector.eyas.MinHashEvaluation input=data/articles sample=3000
 
 ## Full pipeline (all parts together, live)
 
-1. `docker compose up -d` (Kafka + MongoDB)
+1. `docker compose up -d` (Kafka + MongoDB), then create the topic once so the stream can start before the producer:
+   `docker exec kafka /opt/kafka/bin/kafka-topics.sh --create --if-not-exists --topic news-stream --bootstrap-server localhost:9092 --partitions 3 --replication-factor 1`
 2. Start the dashboard: `sbt "runMain DashboardServer"` and open http://127.0.0.1:8080/
 3. Start the stream and let it write the stories to MongoDB after every batch:
    `sbt "runMain newsdetector.eyas.StreamingJob source=kafka mongo=mongodb://localhost:27017"`
