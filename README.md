@@ -1,5 +1,5 @@
 # Near-Duplicate-News-Detector
-Real-Time Near-Duplicate News Detector using Spark and MinHash LS  
+Real-Time Near-Duplicate News Detector using Spark and MinHash LSH
 
 ## Requirements
 - Java 17 or 21 (Spark 4 does not run on Java 8)
