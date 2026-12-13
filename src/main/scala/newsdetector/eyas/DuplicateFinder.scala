@@ -45,14 +45,16 @@ class DuplicateFinder(spark: SparkSession, model: MinHashLSHModel, outputDir: St
       .select(
         col("datasetA.id").as("id"),
         col("datasetB.id").as("matched_id"),
+        col("datasetB.event_time").as("matched_time"),
         col("distance"))
 
     val earlierStory = fromHistory.select(col("id").as("matched_id"), col("history_story").as("matched_story"))
-    val bestNew = Window.partitionBy("id").orderBy(col("distance"), col("matched_id"))
+    val oldestFirst = Window.partitionBy("id")
+      .orderBy(col("matched_story").isNull, col("matched_time"), col("matched_id"))
     val fromBatch = batchMatches
       .join(earlierStory, Seq("matched_id"), "left")
+      .withColumn("rank", row_number().over(oldestFirst))
       .withColumn("matched_story", coalesce(col("matched_story"), col("matched_id")))
-      .withColumn("rank", row_number().over(bestNew))
       .filter(col("rank") === 1)
       .select(col("id"), col("matched_story").as("batch_story"))
 
@@ -65,7 +67,7 @@ class DuplicateFinder(spark: SparkSession, model: MinHashLSHModel, outputDir: St
       .cache()
 
     val pairs = historyMatches.select("id", "matched_id", "distance")
-      .union(batchMatches)
+      .union(batchMatches.select("id", "matched_id", "distance"))
       .withColumn("batch_id", lit(batchId))
       .cache()
 
