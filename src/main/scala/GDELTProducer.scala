@@ -2,6 +2,7 @@ import org.apache.kafka.clients.producer.{KafkaProducer, ProducerConfig, Produce
 import org.apache.kafka.common.serialization.StringSerializer
 import org.jsoup.Jsoup
 import play.api.libs.json.Json
+import scala.collection.mutable
 
 import java.io.File
 import java.util.Properties
@@ -31,6 +32,8 @@ object GDELTProducer {
       sys.exit(1)
     }
 
+    val seenUrls = mutable.Set[String]()
+
     println(s"Found ${csvFiles.length} CSV file(s). Starting to send data to kafka")
 
     for (file <- csvFiles) {
@@ -44,25 +47,35 @@ object GDELTProducer {
           val eventID = columns(0)
           val url = columns(60)
 
-          if (url.startsWith("http")) {
+          if (url.startsWith("http") && !seenUrls.contains(url)) {
+            seenUrls.add(url)
 
             var realTitle = "Title Not Found"
             try{
-              val doc = Jsoup.connect(url).timeout(5000).get()
-              val titleElement = doc.title()
-              if(titleElement != null && titleElement.nonEmpty){
-                realTitle = titleElement
-              }
+              val doc = Jsoup.connect(url)
+                .timeout(3000)
+                .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
+                .get()
+              val ogTitle = doc.select("meta[property=og:title]").attr("content")
+              val h1Title = doc.select("h1").text()
+              val docTitle = doc.title()
+
+              realTitle = Seq(ogTitle, h1Title, docTitle)
+                .map(_.trim)
+                .find(t => t.nonEmpty && t.length > 10)
+                .getOrElse(url.split("/").last.replace("-", " "))
+
             } catch {
               case e: Exception =>
                 realTitle = url.split("/").last.replace("-", " ")
             }
+            val publishedTime = if (columns.length > 59) columns(59) else System.currentTimeMillis().toString
 
             val jsonMessage = Json.stringify(Json.obj(
               "eventID" -> eventID,
               "url" -> url,
               "title" -> realTitle,
-              "timestamp" -> System.currentTimeMillis().toString
+              "event_time" -> publishedTime,
 
             ))
 
@@ -71,7 +84,7 @@ object GDELTProducer {
 
             println(s"Sent: [$realTitle] from $url")
 
-            Thread.sleep(200)
+            Thread.sleep(50)
           }
         }
       }

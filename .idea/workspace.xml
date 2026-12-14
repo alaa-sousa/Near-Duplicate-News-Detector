@@ -5,8 +5,20 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ca0f5926-b5f1-4699-b85b-421f3986d2c6" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/sbt.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sbt.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.metals/metals.log" beforeDir="false" afterPath="$PROJECT_DIR$/.metals/metals.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/20261129191500.export.CSV" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/20261129200000.export.CSV" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/20261129204500.export.CSV" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/20261130101500.export.CSV" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/20261130104500.export.CSV" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/20261130111500.export.CSV" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/20261130140000.export.CSV" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/20261130181500.export.CSV" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/20261130193000.export.CSV" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/scala/GDELTProducer.scala" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/scala/GDELTProducer.scala" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/scala/newsdetector/common/ArticleSchema.scala" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/scala/newsdetector/common/ArticleSchema.scala" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/scala/newsdetector/eyas/StreamingJob.scala" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/scala/newsdetector/eyas/StreamingJob.scala" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -18,9 +30,38 @@
       <ProjectState />
     </projectState>
   </component>
+  <component name="ExternalProjectsManager">
+    <system id="SBT">
+      <state>
+        <projects_view>
+          <tree_state>
+            <expand>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="near-duplicate-news-detector" type="f1a62948:ProjectNode" />
+              </path>
+            </expand>
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;alaa-sousa&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/alaa-sousa/Near-Duplicate-News-Detector.git&quot;,
+    &quot;accountId&quot;: &quot;b71879f1-8b63-412b-8512-80cb47dcb73b&quot;
+  }
+}</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0000918729704305" />
@@ -94,23 +135,71 @@
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;Application.GDELTProducer.executor&quot;: &quot;Run&quot;,
+    &quot;Application.StreamingJob.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/arabs/Desktop/Near-Duplicate-News-Detector&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/PC/Desktop/Near-Duplicate-News-Detector/data&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
 }</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\PC\Desktop\Near-Duplicate-News-Detector\data" />
+      <recent name="C:\Users\PC\Desktop\Near-Duplicate-News-Detector\src\main" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\PC\Desktop\Near-Duplicate-News-Detector\data" />
+      <recent name="C:\Users\PC\Desktop\Near-Duplicate-News-Detector\src\main\scala" />
+      <recent name="C:\Users\PC\Desktop\Near-Duplicate-News-Detector\src\main" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Application.StreamingJob">
+    <configuration name="GDELTProducer" type="Application" factoryName="Application" temporary="true">
+      <option name="MAIN_CLASS_NAME" value="GDELTProducer" />
+      <module name="near-duplicate-news-detector.main" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StreamingJob" type="Application" factoryName="Application" temporary="true">
+      <option name="MAIN_CLASS_NAME" value="newsdetector.eyas.StreamingJob" />
+      <module name="near-duplicate-news-detector.main" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="newsdetector.eyas.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.StreamingJob" />
+        <item itemvalue="Application.GDELTProducer" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="ScalaProjectSettings">
+    <option name="migrateConfigurationsNotificationShown" value="true" />
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.26830.84" />
       </set>
     </attachedChunks>
   </component>

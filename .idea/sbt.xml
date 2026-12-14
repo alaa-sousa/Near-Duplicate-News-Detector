@@ -7,8 +7,8 @@
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="modules">
           <set>
-            <option value="C:\Users\arabs\Desktop\Near-Duplicate-News-Detector" />
-            <option value="C:\Users\arabs\Desktop\Near-Duplicate-News-Detector\project" />
+            <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/project" />
           </set>
         </option>
         <option name="sbtVersion" value="1.11.7" />
