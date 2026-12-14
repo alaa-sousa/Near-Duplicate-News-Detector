@@ -24,7 +24,10 @@ object TestProducer {
       .getOrCreate()
     spark.sparkContext.setLogLevel("WARN")
 
-    val all = spark.read.json(input).select("id", "url", "source", "title", "published").collect()
+    val all = spark.read.json(input)
+      .select("id", "url", "source", "title", "published")
+      .orderBy("published")
+      .collect()
     val rows = if (limit > 0) all.slice(skip, skip + limit) else all.drop(skip)
     spark.stop()
 
@@ -46,8 +49,8 @@ object TestProducer {
       article.put("source", row.getAs[String]("source"))
       article.put("title", row.getAs[String]("title"))
       article.put("published", row.getAs[String]("published"))
-      article.put("event_time", LocalDateTime.now().format(timeFormat))
-
+      article.put("event_time", row.getAs[String]("published"))
+      
       producer.send(new ProducerRecord[String, String](topic, article.get("id"), mapper.writeValueAsString(article)))
       sent += 1
 

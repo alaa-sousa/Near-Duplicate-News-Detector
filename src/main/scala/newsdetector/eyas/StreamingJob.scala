@@ -17,7 +17,7 @@ object StreamingJob {
     val threshold = Config.getDouble(args, "threshold", 0.5)
     val hashTables = Config.getInt(args, "tables", 5)
     val historyHours = Config.getInt(args, "history", 24)
-    val mongoUri = Config.get(args, "mongo", "mongodb://localhost:27017")
+    val mongoUri = Config.get(args, "mongo", "")
 
     val spark = SparkSession.builder()
       .appName("NearDuplicateNews")
@@ -87,7 +87,7 @@ object StreamingJob {
       .withColumn("id", coalesce(col("id"), col("url")))
       .withColumn("source", coalesce(col("source"), regexp_extract(col("url"), "https?://(www\\.)?([^/]+)", 2)))
       .withColumn("event_time", coalesce(
-        to_timestamp(col("event_time"), "yyyyMMddHHmmss"),
+        try_to_timestamp(col("event_time"), lit("yyyy-MM-dd HH:mm:ss")),
         col("kafka_time")))
       .drop("kafka_time", "eventID", "timestamp")
       .filter(col("title").isNotNull && col("title") =!= "Title Not Found")

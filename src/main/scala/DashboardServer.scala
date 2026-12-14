@@ -13,7 +13,6 @@ import org.bson.Document
 
 import scala.jdk.CollectionConverters._
 
-/** Serves the dashboards and reads their data from MongoDB. */
 object DashboardServer {
   private val databaseName = "news_detector"
   private val collectionName = "story_clusters"

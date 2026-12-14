@@ -5,20 +5,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ca0f5926-b5f1-4699-b85b-421f3986d2c6" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/sbt.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sbt.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/20261129191500.export.CSV" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/20261129200000.export.CSV" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/20261129204500.export.CSV" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/20261130101500.export.CSV" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/20261130104500.export.CSV" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/20261130111500.export.CSV" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/20261130140000.export.CSV" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/20261130181500.export.CSV" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/20261130193000.export.CSV" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/output/all_stories.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/output/summary.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/output/top_stories.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/sample_news.csv" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/test/resources/sample_news.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/scala/DashboardServer.scala" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/scala/DashboardServer.scala" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/scala/GDELTProducer.scala" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/scala/GDELTProducer.scala" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/scala/newsdetector/common/ArticleSchema.scala" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/scala/newsdetector/common/ArticleSchema.scala" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/scala/NewsAnalytics.scala" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/scala/NewsAnalytics.scala" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/scala/newsdetector/eyas/StreamingJob.scala" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/scala/newsdetector/eyas/StreamingJob.scala" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/scala/newsdetector/eyas/TestProducer.scala" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/scala/newsdetector/eyas/TestProducer.scala" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -133,39 +130,49 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.GDELTProducer.executor&quot;: &quot;Run&quot;,
-    &quot;Application.StreamingJob.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/PC/Desktop/Near-Duplicate-News-Detector/data&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.DashboardServer.executor": "Run",
+    "Application.GDELTProducer.executor": "Run",
+    "Application.StreamingJob.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/PC/Desktop/Near-Duplicate-News-Detector/data",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "sbt.project.settings.configurable",
+    "to.speed.mode.migration.done": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\PC\Desktop\Near-Duplicate-News-Detector\data" />
       <recent name="C:\Users\PC\Desktop\Near-Duplicate-News-Detector\src\main" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\PC\Desktop\Near-Duplicate-News-Detector\src\main\test\resources" />
       <recent name="C:\Users\PC\Desktop\Near-Duplicate-News-Detector\data" />
       <recent name="C:\Users\PC\Desktop\Near-Duplicate-News-Detector\src\main\scala" />
       <recent name="C:\Users\PC\Desktop\Near-Duplicate-News-Detector\src\main" />
     </key>
   </component>
   <component name="RunManager" selected="Application.StreamingJob">
+    <configuration name="DashboardServer" type="Application" factoryName="Application" temporary="true">
+      <option name="MAIN_CLASS_NAME" value="DashboardServer" />
+      <module name="near-duplicate-news-detector.main" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="GDELTProducer" type="Application" factoryName="Application" temporary="true">
       <option name="MAIN_CLASS_NAME" value="GDELTProducer" />
       <module name="near-duplicate-news-detector.main" />
@@ -190,6 +197,7 @@
       <list>
         <item itemvalue="Application.StreamingJob" />
         <item itemvalue="Application.GDELTProducer" />
+        <item itemvalue="Application.DashboardServer" />
       </list>
     </recent_temporary>
   </component>

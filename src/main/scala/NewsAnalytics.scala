@@ -34,7 +34,7 @@ object NewsAnalytics {
   )
 
   def main(args: Array[String]): Unit = {
-    val inputPath = argValue(args, "--input").getOrElse("src/main/sample_news.csv")
+    val inputPath = argValue(args, "--input").getOrElse("output/stories_csv")
     val outputPath = argValue(args, "--output").getOrElse("src/main/output")
     val shouldWriteToMongo = args.contains("--write-mongo")
     val mongoUri = sys.env.getOrElse("MONGODB_URI", "mongodb://localhost:27017")
